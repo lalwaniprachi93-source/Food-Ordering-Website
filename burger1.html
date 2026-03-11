@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>Veggie Delight Burger</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <h2 Align="center">Veggie Delight Burger</h2>
+
+    <div class="container" Align="center">
+        <img src="burger1.jpg" alt="Veggie Delight Burger" width="300">
+    </div>
+
+    <p class="description" Align="center"><strong>Type:</strong> Grilled vegetable patty burger</p>
+    <p class="description" Align="center"><strong>Serving Size:</strong> 1 Burger</p>
+    <p class="description" Align="center"><strong>Taste Profile:</strong> Smoky, savory, and mildly spiced</p>
+    <p class="description" Align="center"><strong>Best Served With:</strong> Cheese slice, lettuce, and spicy mayo</p>
+    <p class="description" Align="center"><strong>Price:</strong> Rs180.00</p>
+
+    <div Align="center">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" value="1" min="1">
+        <p>Total Price: Rs<span id="total-price">180</span></p>
+        <button class="order-button" onclick="addToCart('Veggie Delight Burger',180)">Add to Cart</button>
+        <button class="order-button" onclick="window.location.href='cart.html'">Order Now</button>
+    </div>
+
+</body>
+<script>
+    document.getElementById("quantity").oninput = function () {
+        document.getElementById("total-price").textContent = this.value * 180;
+    };
+
+    function addToCart(name, price) {
+        let cartData = localStorage.getItem("cart");
+        let cart = cartData ? cartData.split(";").map(item => {
+            let parts = item.split(",");
+            return { name: parts[0], price: parseFloat(parts[1]), quantity: parseInt(parts[2]) };
+        }) : [];
+        
+        let found = false;
+        cart.forEach(item => {
+            if (item.name === name) {
+                item.quantity += 1;
+                found = true;
+            }
+        });
+        
+        if (!found) {
+            cart.push({ name, price, quantity: 1 });
+        }
+        
+        localStorage.setItem("cart", cart.map(item => `${item.name},${item.price},${item.quantity}`).join(";"));
+        alert("Item added to cart!");
+    }
+
+</script>
+</html>

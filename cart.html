@@ -1,0 +1,92 @@
+<html>
+
+<head>
+   
+    <title>Cart</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        table,th,td{
+            border: solid 1px black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Cart</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+    
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="cart-items">
+              
+            </tbody>
+        </table>
+        
+        <div id="cart-total">
+            <h2>Total: Rs. <span id="total-price">0.00</span></h2>
+            <button onclick="checkout()">Checkout</button>
+        </div>
+    </main>
+    
+    <script>
+        let cart = [];
+
+        function loadCart() {
+            let cartData = localStorage.getItem("cart");
+            let cart = cartData ? cartData.split(";").map(item => {
+                let parts = item.split(",");
+                return { name: parts[0], price: parseFloat(parts[1]), quantity: parseInt(parts[2]) };
+            }) : [];
+            
+            let cartTable = document.getElementById("cart-items");
+            cartTable.innerHTML = "";
+            let total_price = 0;
+            cart.forEach((item, index) => {
+                
+                total_price = total_price + (item.price * item.quantity);
+                cartTable.innerHTML += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>Rs. ${item.price}</td>
+                        <td>${item.quantity}</td>
+                        <td>Rs. ${(item.price * item.quantity).toFixed(2)}</td>
+                        <td><button onclick="removeItem(${index})">Remove</button></td>
+                    </tr>
+                `;
+            });
+            document.getElementById("total-price").innerText= total_price;
+
+        }
+        function removeItem(index) {
+            let cartData = localStorage.getItem("cart");
+            let cart = cartData ? cartData.split(";") : [];
+            cart.splice(index, 1);
+            localStorage.setItem("cart", cart.join(";"));
+            loadCart();
+        }
+        function clearCart() {
+            localStorage.removeItem("cart");
+            loadCart();
+        }
+        window.onload = loadCart;
+        function checkout() {
+            window.location.href = "register.html";
+        }
+
+    
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<head>
+    <title>Mediterranean Soup</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <h2 Align="center">Mediterranean salad</h2>
+
+    <div class="container" Align="center">
+        <img src="mediterranean.jpg" alt="mediterranean salad" width="300">
+    </div>
+    <p class="description" Align="center"><strong>Ingredients:</strong> Includes romaine lettuce, cherry tomatoes, cucumbers, red onions, bell peppers, Kalamata olives, feta cheese, chickpeas.</p>
+    <p class="description" Align="center"><strong>Serving Size:</strong>1 Bowl(250-300 gm)</p>
+    <p class="description" Align="center"><strong>Price:</strong> Rs120.00</p>
+
+    <div Align="center">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" value="1" min="1">
+        <p>Total Price: Rs<span id="total-price">120</span></p>
+        <button class="order-button" onclick="addToCart('Mediterranean salad',120)">Add to Cart</button>
+        <button class="order-button" onclick="window.location.href='cart.html'">Order Now</button>
+    </div>
+
+</body>
+<script>
+    document.getElementById("quantity").oninput = function () {
+        document.getElementById("total-price").textContent = this.value * 120;
+    };
+
+    function addToCart(name, price) {
+        let cartData = localStorage.getItem("cart");
+        let cart = cartData ? cartData.split(";").map(item => {
+            let parts = item.split(",");
+            return { name: parts[0], price: parseFloat(parts[1]), quantity: parseInt(parts[2]) };
+        }) : [];
+        
+        let found = false;
+        cart.forEach(item => {
+            if (item.name === name) {
+                item.quantity += 1;
+                found = true;
+            }
+        });
+        
+        if (!found) {
+            cart.push({ name, price, quantity: 1 });
+        }
+        
+        localStorage.setItem("cart", cart.map(item => `${item.name},${item.price},${item.quantity}`).join(";"));
+        alert("Item added to cart!");
+    }
+
+</script>
+</html>

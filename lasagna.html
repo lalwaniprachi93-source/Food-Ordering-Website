@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>Cheesy Lasagna</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <h2 Align="center">Cheesy Lasagna</h2>
+
+    <div class="container" Align="center">
+        <img src="lasagna.jpg" alt="Cheesy Lasagna" width="300">
+    </div>
+
+    <p class="description" Align="center"><strong>Type:</strong> Italian Dish</p>
+    <p class="description" Align="center"><strong>Ingredients:</strong> Pasta Sheets, Meat Sauce, Ricotta, Mozzarella, Parmesan, Tomato Sauce</p>
+    <p class="description" Align="center"><strong>Serving Size:</strong> 1 Large Slice</p>
+    <p class="description" Align="center"><strong>Taste Profile:</strong> Rich, cheesy, and savory</p>
+    <p class="description" Align="center"><strong>Best Served With:</strong> Garlic Bread or a Fresh Salad</p>
+    <p class="description" Align="center"><strong>Price:</strong> Rs380.00</p>
+
+    <div Align="center">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" value="1" min="1">
+        <p>Total Price: Rs<span id="total-price">380</span></p>
+        <button class="order-button" onclick="addToCart('Cheesy Lasagna',380)">Add to Cart</button>
+        <button class="order-button" onclick="window.location.href='cart.html'">Order Now</button>
+    </div>
+
+</body>
+<script>
+    document.getElementById("quantity").oninput = function () {
+        document.getElementById("total-price").textContent = this.value * 380;
+    };
+
+    function addToCart(name, price) {
+        let cartData = localStorage.getItem("cart");
+        let cart = cartData ? cartData.split(";").map(item => {
+            let parts = item.split(",");
+            return { name: parts[0], price: parseFloat(parts[1]), quantity: parseInt(parts[2]) };
+        }) : [];
+        
+        let found = false;
+        cart.forEach(item => {
+            if (item.name === name) {
+                item.quantity += 1;
+                found = true;
+            }
+        });
+        
+        if (!found) {
+            cart.push({ name, price, quantity: 1 });
+        }
+        
+        localStorage.setItem("cart", cart.map(item => `${item.name},${item.price},${item.quantity}`).join(";"));
+        alert("Item added to cart!");
+    }
+
+</script>
+</html>

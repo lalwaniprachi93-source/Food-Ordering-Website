@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Main Course</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color: bisque;
+        }
+        h1 {
+            background: brown;
+            color: white;
+            padding: 15px;
+            margin: 0;
+        }
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+            justify-items: center;
+        }
+        .food-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-decoration: none;
+            color: black;
+        }
+        .food-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .food-item:hover {
+            transform: scale(1.05);
+            transition: 0.3s ease-in-out;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Main Course</h1>
+
+    <div class="food-container">
+        <a href="paneer.html" class="food-item">
+            <img src="paneer.jpg" alt="Paneer Tikka Masala">
+            <h2>Paneer Tikka Masala</h2>
+        </a>
+        <a href="tofu.html" class="food-item">
+            <img src="tofu.jpg" alt="Vegetable Stir-Fry with Tofu">
+            <h2>Vegetable Stir-Fry with Tofu</h2>
+        </a>
+        <a href="burrito.html" class="food-item">
+            <img src="burrito.jpg" alt="Mexican Burrito Bowl">
+            <h2>Mexican Burrito Bowl</h2>
+        </a>
+    
+        <a href="dosa.html" class="food-item">
+            <img src="dosa.jpg" alt="Masala Dosa">
+            <h2>Masala Dosa</h2>
+        </a>
+    </div>
+
+</body>
+</html>
